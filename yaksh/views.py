@@ -1590,7 +1590,7 @@ def _get_questions_from_tags(question_tags, user, active=True, questions=None):
     search_tags = []
     search = None
     for tags in question_tags:
-        search_tags.extend(re.split('[; |, |\*|\n]', tags))
+        search_tags.extend(re.split(r'[; |, |\*|\n]', tags))
     if questions:
         search = questions.filter(tags__name__in=search_tags)
     else:

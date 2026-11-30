@@ -1219,7 +1219,7 @@ class QuestionPaperTestCases(unittest.TestCase):
         # test can_attempt_now(self):
         result = (False,
                   u'You cannot attempt demo quiz 1 quiz more than 1 time(s)')
-        self.assertEquals(
+        self.assertEqual(
             self.question_paper.can_attempt_now(self.user, self.course.id),
             result
         )
@@ -1266,7 +1266,7 @@ class QuestionPaperTestCases(unittest.TestCase):
         msg = u'You cannot start the next attempt ' +\
             'for this quiz before1.0 hour(s)'
         result = (False, msg)
-        self.assertEquals(
+        self.assertEqual(
             self.question_paper_with_time_between_attempts.can_attempt_now(
                 self.user, self.course.id), result
         )
@@ -2591,11 +2591,11 @@ class PostModelTestCases(unittest.TestCase):
 
     def test_get_last_comment(self):
         last_comment = self.post1.get_last_comment()
-        self.assertEquals(last_comment.description, 'Post 1 user3 comment 2')
+        self.assertEqual(last_comment.description, 'Post 1 user3 comment 2')
 
     def test_get_comments_count(self):
         count = self.post1.get_comments_count()
-        self.assertEquals(count, 2)
+        self.assertEqual(count, 2)
 
     def tearDown(self):
         self.user1.delete()
