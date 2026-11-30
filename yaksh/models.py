@@ -165,9 +165,9 @@ def dict_to_yaml(dictionary):
         elif v and isinstance(v, str):
             dictionary[k] = PreservedScalarString(v)
     yaml = ruamel.yaml.YAML()
-    yaml.explicit_start=True
-    yaml.default_flow_style=False
-    yaml.allow_unicode=True
+    yaml.explicit_start = True
+    yaml.default_flow_style = False
+    yaml.allow_unicode = True
     stream = io.StringIO()
     yaml.dump(dictionary, stream)
     return stream.getvalue()

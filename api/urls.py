@@ -19,7 +19,7 @@ urlpatterns = [
     re_path(r'questionpapers/(?P<pk>[0-9]+)/$',
             views.QuestionPaperDetail.as_view(), name='questionpaper'),
     re_path(r'answerpapers/$', views.AnswerPaperList.as_view(),
-        name='answerpapers'),
+            name='answerpapers'),
     re_path(r'validate/(?P<answerpaper_id>[0-9]+)/(?P<question_id>[0-9]+)/$',
             views.AnswerValidator.as_view(), name='validators'),
     re_path(r'validate/(?P<uid>[0-9]+)/$',
