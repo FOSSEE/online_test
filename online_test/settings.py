@@ -280,3 +280,6 @@ if USE_AWS:
     AWS_PUBLIC_MEDIA_LOCATION = 'media/public'
     DEFAULT_FILE_STORAGE = 'yaksh.storage_backends.PublicMediaStorage'
 
+# Django 3.2+: keep 32-bit integer ids for models without an explicit
+# primary keys (as before 3.2), so no migrations change existing id columns.
+DEFAULT_AUTO_FIELD = 'django.db.models.AutoField'
