@@ -450,10 +450,11 @@ class PythonAssertionEvaluationTestCases(EvaluatorBaseTest):
         # Then
         self.assertTrue(result.get("success"))
 
-    def test_incorrect_answer_with_nose_assert(self):
+    def test_nose_functions_not_available(self):
+        # nose was removed: its assert_* functions are no longer provided
         user_answer = dedent("""\
                              def add(a, b):
-                                return a - b
+                                return a + b
                             """)
         test_case_data = [{"test_case_type": "standardtestcase",
                            "test_case": 'assert_equal(add(1, 2), 3)',
@@ -472,8 +473,7 @@ class PythonAssertionEvaluationTestCases(EvaluatorBaseTest):
         # Then
         self.assertFalse(result.get("success"))
         error = result.get("error")[0]
-        self.assertEqual(error['exception'], 'AssertionError')
-        self.assertIn('did not match the output', error['message'])
+        self.assertEqual(error['exception'], 'NameError')
 
 
 class PythonStdIOEvaluationTestCases(EvaluatorBaseTest):

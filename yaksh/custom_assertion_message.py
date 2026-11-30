@@ -1,4 +1,4 @@
-from nose.tools import assert_almost_equal
+import unittest
 
 try:
     import numpy as np
@@ -10,6 +10,9 @@ except:
 
 class CustomAssertionError(AssertionError):
     pass
+
+# unittest's assertAlmostEqual
+assert_almost_equal = unittest.TestCase().assertAlmostEqual
 
 
 def safe_repr(value):
