@@ -28,9 +28,6 @@ jobs:
           cache: pip
           cache-dependency-path: requirements/*.txt
 
-      - name: Use pip < 24.1
-        run: python -m pip install "pip<24.1"
-
       - name: Install requirements
         run: pip install -r requirements/requirements-common.txt
 
@@ -80,23 +77,28 @@ jobs:
           scilab-cli -version | head -1 || true
           Rscript --version
       
-      - name: Use pip < 24.1
-        run: python -m pip install "pip<24.1"
-      
       - name: Install requirements
         run: pip install -r requirements/requirements-common.txt
 
+      - name: Show installed packages
+        if: matrix.app == 'yaksh'
+        run: pip freeze
+
       - name: Start Celery worker
-        run: celery multi start 1 -A online_test worker -B --logfile=celery-%n.log --pidfile=celery-%n.pid
+        run: celery multi start 1 -A online_test -B --logfile=celery-%n.log --pidfile=celery-%n.pid
 
       - name: Run tests
+        # if tests hang, stop them after 20 mins with SIGABRT;
+        # PYTHONFAULTHANDLER then prints where thread was waiting
+        env:
+          PYTHONFAULTHANDLER: "1"
         run: |
           coverage erase
-          coverage run -p manage.py test -v 2 ${{ matrix.app }}
+          timeout -s ABRT 20m coverage run -p manage.py test -v 2 ${{ matrix.app }}
 
       - name: Stop celery worker
         if: always()
-        run: celery multi stop 1 --pidfile=celery-%n.pid || true
+        run: celery multi stop 1 --logfile=celery-%n.log --pidfile=celery-%n.pid || true
 
       - name: Coverage report
         if: always()
