@@ -412,14 +412,33 @@ class QuestionForm(forms.ModelForm):
         exclude = ['user', 'active']
 
 
+class MultipleFileInput(forms.ClearableFileInput):
+    """File input that lets the user select several files
+    Since Django 3.2.19, ClearableFileInput raises ValueError for
+    attrs={'multiple': True}; because it validated only the last
+    file out of many.
+    """
+    allow_multiple_selected = True
+
+
+class MultipleFileField(forms.FileField):
+    """FileField that validates all the uploaded files"""
+    def __init__(self, *args, **kwargs):
+        kwargs.setdefault("widget", MultipleFileInput())
+        super().__init__(*args, **kwargs)
+
+    def clean(self, data, initial=None):
+        single_file_clean = super().clean
+        if isinstance(data, (list, tuple)):
+            return [single_file_clean(d, initial) for d in data]
+        return single_file_clean(data, initial)
+
+
 class FileForm(forms.Form):
-    file_field = forms.FileField(widget=forms.ClearableFileInput(
-                                attrs={
-                                    'multiple': True,
-                                    'class': 'custom-file-input'
-                                    }
-                                ),
-                                required=False)
+    file_field = MultipleFileField(
+        widget=MultipleFileInput(
+            attrs={'multiple': True, 'class': 'custom-file-input'}),
+        required=False)
 
 
 class RandomQuestionForm(forms.Form):
@@ -676,9 +695,9 @@ class LessonForm(forms.ModelForm):
 
 
 class LessonFileForm(forms.Form):
-    Lesson_files = forms.FileField(
-        widget=forms.ClearableFileInput(
-            attrs={'multiple': True, 'class': "custom-file-input"}),
+    Lesson_files = MultipleFileField(
+            widget=MultipleFileInput(
+                {'multiple': True, 'class': "custom-file-input"}),
         required=False)
 
 
