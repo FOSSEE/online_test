@@ -14,7 +14,7 @@ run as many servers as desired.
 from __future__ import unicode_literals
 from argparse import ArgumentParser
 import json
-from multiprocessing import Process, Queue, Manager
+import multiprocessing
 import os
 from os.path import dirname, abspath
 try:
@@ -36,6 +36,11 @@ from .grader import Grader
 
 
 MY_DIR = abspath(dirname(__file__))
+
+
+# Start the code server processes (and the Manager's process) from a clean
+# 'fork_server' process instead of forking the current one.
+MP_CONTEXT = multiprocessing.get_context('forkserver')
 
 
 # Private Protocol ##########
@@ -77,11 +82,11 @@ class ServerPool(object):
             Port at which the server pool should serve.
         """
         self.n = n
-        self.manager = Manager()
+        self.manager = MP_CONTEXT.Manager()
         self.results = self.manager.dict()
         self.my_port = pool_port
 
-        self.job_queue = Queue()
+        self.job_queue = MP_CONTEXT.Queue()
         processes = []
         for i in range(n):
             p = self._make_process(i)
@@ -97,7 +102,7 @@ class ServerPool(object):
         return app
 
     def _make_process(self, pid):
-        return Process(
+        return MP_CONTEXT.Process(
             target=check_code, args=(pid, self.job_queue, self.results)
         )
 
