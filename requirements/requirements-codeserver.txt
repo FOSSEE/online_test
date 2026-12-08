@@ -1,5 +1,5 @@
 pytest
 python-decouple
 requests
-tornado==4.5.3
+tornado==6.5.10
 psutil

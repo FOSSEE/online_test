@@ -5,7 +5,7 @@ submitted for checking. This is asynchronous so once submitted the user can
 check for the result.
 
 It *should* be run as root and will run as the user 'nobody' so as to minimize
-any damange by errant code. This can be configured by editing settings.py to
+any damage by errant code. This can be configured by editing settings.py to
 run as many servers as desired.
 
 """
@@ -13,6 +13,7 @@ run as many servers as desired.
 # Standard library imports
 from __future__ import unicode_literals
 from argparse import ArgumentParser
+import asyncio
 import json
 import multiprocessing
 import os
@@ -22,11 +23,13 @@ try:
 except ImportError:
     pass
 import sys
+import threading
 import time
 
 # Library imports
 import requests
-from tornado.ioloop import IOLoop
+from tornado.httpserver import HTTPServer
+from tornado.netutil import bind_sockets
 from tornado.web import Application, RequestHandler
 import urllib
 
@@ -39,7 +42,7 @@ MY_DIR = abspath(dirname(__file__))
 
 
 # Start the code server processes (and the Manager's process) from a clean
-# 'fork_server' process instead of forking the current one.
+# 'forkserver' process instead of forking the current one.
 MP_CONTEXT = multiprocessing.get_context('forkserver')
 
 
@@ -93,12 +96,16 @@ class ServerPool(object):
             processes.append(p)
         self.processes = processes
         self.app = self._make_app()
+        # Open the port now
+        self._sockets = bind_sockets(int(self.my_port))
+        self._started = threading.Event()
+        self._loop = None
+        self._stop_event = None
 
     def _make_app(self):
         app = Application([
             (r"/.*", MainHandler, dict(server=self)),
         ])
-        app.listen(self.my_port)
         return app
 
     def _make_process(self, pid):
@@ -158,14 +165,33 @@ class ServerPool(object):
         """
         # We start the code servers here to ensure they are run as nobody.
         self._start_code_servers()
-        IOLoop.current().start()
+        # tornado 5+ runs on asyncio, one event loop per thread
+        asyncio.run(self._serve())
+
+    async def _serve(self):
+        self._loop = asyncio.get_running_loop()
+        self._stop_event = asyncio.Event()
+        http_server = HTTPServer(self.app)
+        http_server.add_sockets(self._sockets)
+        self._started.set()
+        try:
+            await self._stop_event.wait()
+        finally:
+            http_server.stop()
+            await http_server.close_all_connections()
 
     def stop(self):
         """Stop all the code server processes.
         """
         for proc in self.processes:
             proc.terminate()
-        IOLoop.current().stop()
+        if self._started.wait(timeout=10):
+            # stop() is usually called from another thread in tests
+            # make server's own thread to finish _server()
+            self._loop.call_soon_threadsafe(self._stop_event.set)
+        else:
+            for sock in self._sockets:
+                sock.close()
 
 
 class MainHandler(RequestHandler):
