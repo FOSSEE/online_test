@@ -63,7 +63,7 @@ social-auth-app-django==5.4.3
 social-auth-core==4.7.0
 sqlparse==0.5.5
 tomli==2.5.0
-tornado==4.5.3
+tornado==6.5.10
 typing_extensions==4.16.0
 tzdata==2026.5
 tzlocal==5.3.1
