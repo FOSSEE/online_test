@@ -40,7 +40,7 @@ pluggy==1.6.0
 prompt_toolkit==3.0.52
 psutil==7.2.2
 pycparser==2.23
-Pygments==2.2.0
+Pygments==2.20.0
 PyJWT==2.15.1
 pytest==8.3.5
 python-crontab==3.4.0
@@ -64,5 +64,6 @@ tornado==6.5.10
 typing_extensions==4.16.0
 tzdata==2026.5
 tzlocal==5.3.1
+urllib3==2.8.0
 vine==5.1.0
 wcwidth==0.9.5
