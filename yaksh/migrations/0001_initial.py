@@ -7,7 +7,6 @@ from django.conf import settings
 from django.db import migrations, models
 import django.db.models.deletion
 import django.utils.timezone
-from django.utils.timezone import utc
 import taggit.managers
 import yaksh.models
 
@@ -142,7 +141,7 @@ class Migration(migrations.Migration):
             fields=[
                 ('id', models.AutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
                 ('start_date_time', models.DateTimeField(default=django.utils.timezone.now, null=True, verbose_name='Start Date and Time of the quiz')),
-                ('end_date_time', models.DateTimeField(default=datetime.datetime(2199, 1, 1, 0, 0, tzinfo=utc), null=True, verbose_name='End Date and Time of the quiz')),
+                ('end_date_time', models.DateTimeField(default=datetime.datetime(2199, 1, 1, 0, 0, tzinfo=datetime.timezone.utc), null=True, verbose_name='End Date and Time of the quiz')),
                 ('duration', models.IntegerField(default=20, verbose_name='Duration of quiz in minutes')),
                 ('active', models.BooleanField(default=True)),
                 ('description', models.CharField(max_length=256)),

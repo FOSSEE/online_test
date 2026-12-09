@@ -1,4 +1,4 @@
-import pytz
+from zoneinfo import ZoneInfo
 
 from django.utils import timezone
 
@@ -19,7 +19,7 @@ class TimezoneMiddleware(object):
         if hasattr(user, 'profile'):
             if user.profile.timezone:
                 user_tz = user.profile.timezone
-        timezone.activate(pytz.timezone(user_tz))
+        timezone.activate(ZoneInfo(user_tz))
 
         response = self.get_response(request)
 

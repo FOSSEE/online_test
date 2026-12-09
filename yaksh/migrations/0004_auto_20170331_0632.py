@@ -5,7 +5,6 @@ from __future__ import unicode_literals
 import datetime
 from django.db import migrations, models
 import django.utils.timezone
-from django.utils.timezone import utc
 
 
 class Migration(migrations.Migration):
@@ -18,7 +17,7 @@ class Migration(migrations.Migration):
         migrations.AddField(
             model_name='course',
             name='end_enroll_time',
-            field=models.DateTimeField(default=datetime.datetime(2199, 1, 1, 0, 0, tzinfo=utc), null=True, verbose_name='End Date and Time for enrollment of course'),
+            field=models.DateTimeField(default=datetime.datetime(2199, 1, 1, 0, 0, tzinfo=datetime.timezone.utc), null=True, verbose_name='End Date and Time for enrollment of course'),
         ),
         migrations.AddField(
             model_name='course',

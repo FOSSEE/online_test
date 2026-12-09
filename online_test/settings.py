@@ -109,8 +109,6 @@ TIME_ZONE = 'UTC'
 
 USE_I18N = True
 
-USE_L10N = True
-
 USE_TZ = True
 
 
@@ -277,11 +275,19 @@ if USE_AWS:
 
     # Static Location
     AWS_STATIC_LOCATION = 'static'
-    STATICFILES_STORAGE = 'yaksh.storage_backends.StaticStorage'
     STATIC_URL = f"https://{AWS_S3_CUSTOM_DOMAIN}/{AWS_STATIC_LOCATION}/"
     # Media Public
     AWS_PUBLIC_MEDIA_LOCATION = 'media/public'
-    DEFAULT_FILE_STORAGE = 'yaksh.storage_backends.PublicMediaStorage'
+    # Django 4.2+: the STORAGES setting replaces STATICFILES_STORAGE and
+    # DEFAULT_FILE_STORAGE (removed in Django 5.1).
+    STORAGES = {
+        "default": {
+            "BACKEND": "yaksh.storage_backends.PublicMediaStorage",
+        },
+        "staticfiles": {
+            "BACKEND": "yaksh.storage_backends.StaticStorage",
+        },
+    }
 
 # Django 3.2+: keep 32-bit integer ids for models without an explicit
 # primary keys (as before 3.2), so no migrations change existing id columns.
