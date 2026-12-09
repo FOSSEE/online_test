@@ -1,6 +1,6 @@
 -c constraints-py39.txt
 -r requirements-codeserver.txt
-invoke==0.21.0
+invoke==2.2.1
 django==4.2.30
 django-taggit==6.1.0
 pytz==2026.5
@@ -9,8 +9,8 @@ social-auth-app-django==5.4.3
 selenium==2.53.6
 coverage
 ruamel.yaml==0.16.10
-pyyaml==5.3.1
-markdown==2.6.9
+pyyaml==6.0.3
+markdown==3.9
 pygments==2.2.0
 celery==5.6.2
 redis==5.2.1
@@ -25,4 +25,4 @@ pandas==2.3.3
 qrcode
 more-itertools==8.4.0
 django-storages==1.14.6
-boto3==1.17.17
+boto3==1.42.95
