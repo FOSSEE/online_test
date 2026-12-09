@@ -16,17 +16,17 @@ def get_version():
 
 
 install_requires = [
-    'django==3.1.7',
-    'django-taggit==1.2.0',
-    'pytz==2019.3',
+    'django>=5.2,<6.0',
+    'django-taggit>=7.0',
+    'pytz',
     'requests-oauthlib>=0.6.1',
-    'python-social-auth==0.2.19',
-    'tornado',
+    'social-auth-app-django>=6.1',
+    'tornado>=6.5',
     'psutil',
-    'ruamel.yaml==0.15.23',
-    'invoke==0.21.0',
+    'ruamel.yaml>=0.16.10',
+    'invoke>=2.2',
     'requests',
-    'markdown==2.6.9',
+    'markdown>=3.10',
 ]
 
 setup(
@@ -46,6 +46,7 @@ setup(
     description='A django app to conduct online programming tests.',
     long_description=README,
     install_requires=install_requires,
+    python_requires='>=3.12',
     classifiers=[
         'Development Status :: 4 - Beta',
         'Environment :: Web Environment',
@@ -57,9 +58,10 @@ setup(
         'Natural Language :: English',
         'Operating System :: OS Independent',
         'Programming Language :: Python',
-        'Programming Language :: Python :: 2.6',
-        'Programming Language :: Python :: 2.7',
-        'Programming Language :: Python :: 3.5',
+        'Programming Language :: Python :: 3',
+        'Programming Language :: Python :: 3.12',
+        'Programming Language :: Python :: 3.13',
+        'Programming Language :: Python :: 3.14',
         'Topic :: Internet :: WWW/HTTP :: Dynamic Content',
     ],
 )
