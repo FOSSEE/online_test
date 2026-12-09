@@ -161,7 +161,6 @@ class PythonAssertionEvaluationTestCases(EvaluatorBaseTest):
                             "line",
                             "<string>",
                             "SyntaxError",
-                            "invalid syntax"
                             ]
         kwargs = {'metadata': {
                   'user_answer': user_answer,
@@ -179,6 +178,8 @@ class PythonAssertionEvaluationTestCases(EvaluatorBaseTest):
         self.assertFalse(result.get("success"))
         for msg in syntax_error_msg:
             self.assert_correct_output(msg, err)
+        # Python 3.10+ says "expected ':'", older versions "invalid syntax"
+        self.assertRegex(err, r"invalid syntax|expected ':'")
 
     def test_indent_error(self):
         # Given
