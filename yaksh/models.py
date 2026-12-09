@@ -1,6 +1,6 @@
 # Python Imports
 from __future__ import unicode_literals, division
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone as dt_timezone
 import io
 import uuid
 import json
@@ -453,7 +453,7 @@ class QuizManager(models.Manager):
                 trial_quiz.active = True
                 trial_quiz.start_date_time = timezone.now()
                 trial_quiz.end_date_time = datetime(
-                    2199, 1, 1, 0, 0, 0, 0, tzinfo=pytz.utc
+                    2199, 1, 1, 0, 0, 0, 0, tzinfo=dt_timezone.utc
                 )
             trial_quiz.save()
 
@@ -498,10 +498,7 @@ class Quiz(models.Model):
     # The end date and time of the quiz
     end_date_time = models.DateTimeField(
         "End Date and Time of the quiz",
-        default=datetime(
-            2199, 1, 1,
-            tzinfo=pytz.timezone(timezone.get_current_timezone_name())
-        ),
+        default=datetime(2199, 1, 1, tzinfo=dt_timezone.utc),
         null=True
     )
 
@@ -957,10 +954,7 @@ class Course(models.Model):
     # The end date and time of the course enrollment
     end_enroll_time = models.DateTimeField(
         "End Date and Time for enrollment of course",
-        default=datetime(
-            2199, 1, 1,
-            tzinfo=pytz.timezone(timezone.get_current_timezone_name())
-        ),
+        default=datetime(2199, 1, 1, tzinfo=dt_timezone.utc),
         null=True
     )
 
@@ -1326,7 +1320,7 @@ class Profile(models.Model):
     is_moderator = models.BooleanField(default=False)
     timezone = models.CharField(
         max_length=64,
-        default=pytz.utc.zone,
+        default='UTC',
         choices=[(tz, tz) for tz in pytz.common_timezones]
     )
     is_email_verified = models.BooleanField(default=False)
