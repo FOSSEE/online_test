@@ -1,11 +1,11 @@
--c constraints-py39.txt
+-c constraints.txt
 -r requirements-codeserver.txt
 invoke==2.2.1
-django==4.2.30
-django-taggit==6.1.0
+django==5.2.20
+django-taggit==7.0.0
 pytz==2026.5
 requests-oauthlib>=0.6.1
-social-auth-app-django==5.4.3
+social-auth-app-django==6.1.0
 selenium==2.53.6
 coverage
 ruamel.yaml==0.16.10
@@ -18,7 +18,7 @@ notifications-plugin==0.1.2
 django-celery-beat==2.8.1
 django-celery-results==2.6.0
 djangorestframework==3.16.1
-django-cors-headers==4.6.0
+django-cors-headers==4.7.0
 Pillow
 numpy==2.0.2
 pandas==2.3.3
